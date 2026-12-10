@@ -48,6 +48,30 @@
     };
   };
   fileSystems = {
+    "system_i" = {
+      device = "/dev/disk/by-uuid/3f66a19e-9aef-47eb-8113-75804088cf65";
+      fsType = "luks";
+      neededForBoot = true;
+      options = ["--debug"];
+    };
+    "system_ii" = {
+      device = "/dev/disk/by-uuid/49b11dd5-355d-4a4a-9a0f-c848c1d28c41";
+      fsType = "luks";
+      neededForBoot = true;
+      options = ["--debug"];
+    };
+    "system_iii" = {
+      device = "/dev/disk/by-uuid/3c80e9ce-38b8-4e77-8ccc-087a5a1d751a";
+      fsType = "luks";
+      neededForBoot = true;
+      options = ["--debug"];
+    };
+    "system_iv" = {
+      device = "/dev/disk/by-uuid/d2949260-ad73-421a-91d3-97d48428dccb";
+      fsType = "luks";
+      neededForBoot = true;
+      options = ["--debug"];
+    };
     "/" = {
       device = "/dev/mapper/system_i";
       fsType = "btrfs";

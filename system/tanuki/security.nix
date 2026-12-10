@@ -20,6 +20,7 @@
         "input"
         "networkmanager"
         "wheel"
+        config.services.seatd.group
         "rtkit"
         "audio"
         "docker"

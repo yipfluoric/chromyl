@@ -18,6 +18,7 @@
       ];
     };
     extraModulePackages = [config.boot.kernelPackages.msi-ec];
+
     kernelParams = [
       #- insecure, but pc is old so needed
       "nowatchdog"
@@ -43,6 +44,7 @@
     ];
 
     consoleLogLevel = 3;
+
     plymouth = {
       enable = true;
       font = "${pkgs.maple-mono.NF-CN-unhinted}/share/fonts/truetype/MapleMono-NF-CN-Regular.ttf";
@@ -79,8 +81,16 @@
       compressor = "zstd";
       acceptThresholdPercent = 90;
     };
+
     kernelPackages = lib.mkDefault pkgs.linuxPackages_cachyos;
   };
-  hardware.enableRedistributableFirmware = true;
+
+  finit.runlevel = 3;
+
+  hardware = {
+    enableRedistributableFirmware = true;
+    firmware = [pkgs.linux-firmware];
+    cpu.intel.updateMicrocode = true;
+  };
   time.timeZone = "America/New_York";
 }

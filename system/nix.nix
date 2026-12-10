@@ -1,24 +1,23 @@
-{
-
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   nixpkgs = {
     hostPlatform = "x86_64-linux";
     config.allowUnfree = true;
   };
 
-  nix = {
-    package = pkgs.nixVersions.latest;
-    channel.enable = false;
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      allowed-users = ["@wheel"];
-      trusted-users = ["@wheel"];
-      accept-flake-config = true;
+  services = {
+    nix-daemon = {
+      enable = true;
+      package = pkgs.nixVersions.latest;
+      channel.enable = false;
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        allowed-users = ["@wheel"];
+        trusted-users = ["@wheel"];
+        accept-flake-config = true;
+      };
     };
   };
 

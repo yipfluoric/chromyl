@@ -5,8 +5,8 @@
 }: {
   imports = [
     inputs.sonora.homeModules.default
-        ./programs/tanuki.nix
-        ./shell.nix
+    ./programs/tanuki.nix
+    ./shell.nix
   ];
   home = {
     stateVersion = "27.05";

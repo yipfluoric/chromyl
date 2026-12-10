@@ -4,6 +4,8 @@
     #- core
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    finix.url = "github:finix-community/finix";
+
     nixos-core = {
       url = "github:manic-systems/nixos-core";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -55,19 +57,26 @@
   outputs = {
     self,
     nixpkgs,
+    finix,
     nur,
     chaotic,
     sops-nix,
     nixos-core,
     home-manager,
     ...
-  } @ inputs: {
+  } @ inputs: let
+    pkgs = import nixpkgs {
+      system = "x86_64-linux";
+    };
+  in {
     nixosConfigurations = {
-      tanuki = nixpkgs.lib.nixosSystem {
+      tanuki = finix.lib.finixSystem {
+        inherit (pkgs) lib;
         system = "x86_64-linux";
         specialArgs = {inherit inputs;};
         modules = [
           #- important modules
+          {nixpkgs.pkgs = pkgs;}
           nur.modules.nixos.default
           chaotic.nixosModules.default
           sops-nix.nixosModules.default
