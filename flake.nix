@@ -16,8 +16,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    hjem.follows = "hjem-rum/hjem";
+
+    hjem-rum = {
+      url = "github:snugnug/hjem-rum";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,7 +51,7 @@
     };
 
     mocktail = {
-      url = "git+https://github.com/komaruworld/mocktail?ref=vr&submodules=true";
+      url = "git+https://github.com/komaruworld/mocktail?submodules=1&ref=vr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -62,7 +64,8 @@
     chaotic,
     sops-nix,
     nixos-core,
-    home-manager,
+    hjem,
+    hjem-rum,
     ...
   } @ inputs: let
     pkgs = import nixpkgs {
@@ -77,11 +80,25 @@
         modules = [
           #- important modules
           {nixpkgs.pkgs = pkgs;}
+
           nur.modules.nixos.default
           chaotic.nixosModules.default
-          sops-nix.nixosModules.default
           nixos-core.nixosModules.default
-          home-manager.nixosModules.default
+
+          sops-nix.nixosModules.default
+          {
+            hjem = {
+              extraModules = [
+                inputs.hjem-rum.hjemModules.default
+              ];
+              users.percy = {
+                enable = true;
+                directory = "/home/percy";
+                user = "percy";
+              };
+              clobberByDefault = true;
+            };
+          }
 
           ./system/tanuki.nix
         ];

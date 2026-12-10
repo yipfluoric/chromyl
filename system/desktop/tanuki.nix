@@ -8,7 +8,7 @@
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
     inputs.noctalia.nixosModules.default
-    ./gaming.nix
+    ./programs/tanuki.nix
     ./theming.nix
   ];
 
@@ -16,14 +16,45 @@
   environment = {
     systemPackages = with pkgs; [
       sbctl
-      android-tools
-      microfetch
       jq
       python3
     ];
 
     #- undeclare the declared
     defaultPackages = lib.mkForce [];
+  };
+  hjem.users.percy = {
+    packages = with pkgs; [
+      #- utilites
+      btop
+      mission-center
+      clapper
+      kid3
+      kdePackages.gwenview
+      microfetch
+      android-tools
+      qhostty_git
+
+      #- internet
+      nicotine-plus
+      qbittorrent
+      vesktop
+      nordpass
+      sonora
+      librewolf
+      nur.repos.forkprince.helium-nightly
+
+      #- editors
+      micro
+      gram
+      nil
+      nixd
+      alejandra
+
+      #- gram extension tools
+      clang
+      rustup
+    ];
   };
 
   programs = {

@@ -1,5 +1,12 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   nixpkgs = {
+    overlays = [
+      inputs.sonora.overlays.default
+    ];
     hostPlatform = "x86_64-linux";
     config.allowUnfree = true;
   };
