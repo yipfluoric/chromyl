@@ -78,12 +78,13 @@
           "umbriel"
           "kitty"
           "electron"
-          "vivaldi-bin"
-          "obs"
+          "DiscordCanary"
+          "librewolf"
+          "brave-origin"
           "steam"
           "mocktail"
-          "zed-editor"
-          "celluloid"
+          "gram-editor"
+          "clapper"
         ];
         #- wrapped variant creation. read above nix flake
         names =

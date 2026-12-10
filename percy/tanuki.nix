@@ -17,7 +17,10 @@
       kid3
       nicotine-plus
       qbittorrent
-      vesktop
+      #- pull from unstable-small because discord loves to break
+      (unstable.discord-canary.override {
+        withEquicord = true;
+      })
       nordpass
       kdePackages.gwenview
       kitty

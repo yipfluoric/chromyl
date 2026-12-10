@@ -29,6 +29,7 @@
 
   services.wivrn = {
     enable = true;
+    package = pkgs.unstable.wivrn;
     openFirewall = true;
     autoStart = true;
     steam = {
