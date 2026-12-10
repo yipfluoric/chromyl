@@ -1,4 +1,4 @@
-
+![desktop as of 12/10/26](resources/screenshot.png)
 
 ---
 **Chromyl:** Personal flake for my system.
