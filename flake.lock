@@ -89,30 +89,52 @@
         "url": "https://flakehub.com/f/DeterminateSystems/flake-schemas/%3D0.5.0.tar.gz"
       }
     },
-    "home-manager": {
+    "hjem": {
       "inputs": {
         "nixpkgs": [
-          "chaotic",
+          "hjem-rum",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "lastModified": 1793333241,
+        "narHash": "sha256-hmlUXxCk6On7Hrop/TyS3//dgI2BLvaN4TEsOq1ma+Y=",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "rev": "8408642aa3035135fa6d70269dc93e0814e2a4f6",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
+        "owner": "feel-co",
+        "repo": "hjem",
         "type": "github"
       }
     },
-    "home-manager_2": {
+    "hjem-rum": {
+      "inputs": {
+        "hjem": "hjem",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796063107,
+        "narHash": "sha256-PHaKSEcssMntyKZ5gKUyxAOm88nnohORnZuMdxBOiaA=",
+        "owner": "snugnug",
+        "repo": "hjem-rum",
+        "rev": "6f21464228a7d1a7349424b6878f5cb85cc6d3c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "snugnug",
+        "repo": "hjem-rum",
+        "type": "github"
+      }
+    },
+    "home-manager": {
       "inputs": {
         "nixpkgs": [
+          "chaotic",
           "nixpkgs"
         ]
       },
@@ -335,11 +357,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796875583,
-        "narHash": "sha256-kbKPzmUCukbeB/ShdvkHAwMRLktrv4tMAymtzruAXqE=",
+        "lastModified": 1796891473,
+        "narHash": "sha256-nQN00NSEk8aluZJfrIY31fjSPpRmAvbA5nNs8ec52I4=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "ff3f28c7c2a32cfa4dd5a367cd9f9f80d7ad0d57",
+        "rev": "eead8ee3e9ff465bbb0ce221a0ca250789b9b7ff",
         "type": "github"
       },
       "original": {
@@ -371,7 +393,11 @@
     "root": {
       "inputs": {
         "chaotic": "chaotic",
-        "home-manager": "home-manager_2",
+        "hjem": [
+          "hjem-rum",
+          "hjem"
+        ],
+        "hjem-rum": "hjem-rum",
         "luciole": "luciole",
         "mocktail": "mocktail",
         "nixos-core": "nixos-core",

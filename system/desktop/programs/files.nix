@@ -3,8 +3,18 @@
   pkgs,
   ...
 }: {
-  imports = [inputs.luciole.homeModules.default];
-  programs.luciole.enable = true;
+  hjem = {
+    extraModules = [inputs.luciole.hjemModules.default];
+    users.percy = {
+      programs.luciole.enable = true;
+    };
+  };
+
+  services = {
+    gvfs.enable = true;
+
+    udisks2.enable = true;
+  };
 
   xdg.portal = {
     extraPortals = with pkgs; [

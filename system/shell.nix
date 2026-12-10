@@ -1,23 +1,22 @@
 {lib, ...}: {
-  programs = {
+  hjem.users.percy.rum.programs = {
     fish = {
       enable = true;
-      interactiveShellInit = ''
+      config = ''
         set fish_greeting
         microfetch
       '';
-      shellAliases = {
+      aliases = {
         vi = "micro";
         vim = "micro";
         nano = "micro";
       };
     };
 
-    man.generateCaches = false;
-
     #- card themed starship
     starship = {
       enable = true;
+      integrations.fish.enable = true;
       settings = {
         add_newline = false;
         character = {

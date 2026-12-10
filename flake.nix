@@ -14,8 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    hjem.follows = "hjem-rum/hjem";
+
+    hjem-rum = {
+      url = "github:snugnug/hjem-rum";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -59,7 +61,8 @@
     chaotic,
     sops-nix,
     nixos-core,
-    home-manager,
+    hjem,
+    hjem-rum,
     ...
   } @ inputs: {
     nixosConfigurations = {
@@ -72,8 +75,21 @@
           chaotic.nixosModules.default
           sops-nix.nixosModules.default
           nixos-core.nixosModules.default
-          home-manager.nixosModules.default
+          hjem.nixosModules.default
 
+          {
+            hjem = {
+              extraModules = [
+                inputs.hjem-rum.hjemModules.default
+              ];
+              users.percy = {
+                enable = true;
+                directory = "/home/percy";
+                user = "percy";
+              };
+              clobberByDefault = true;
+            };
+          }
           ./system/tanuki.nix
         ];
       };
