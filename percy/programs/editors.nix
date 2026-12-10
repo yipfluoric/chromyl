@@ -5,7 +5,6 @@
     nil
     nixd
     alejandra
-    clang
-    rustup
+    (rust-bin.stable.latest.default.override { targets = [ "wasm32-wasip2" ]; })
   ];
 }

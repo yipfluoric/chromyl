@@ -20,6 +20,7 @@
       microfetch
       jq
       python3
+      micro
     ];
 
     #- undeclare the declared

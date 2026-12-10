@@ -58,7 +58,9 @@
     nixos-core,
     home-manager,
     ...
-  } @ inputs: {
+  } @ args: let
+    inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
+  in {
     nixosConfigurations = {
       tanuki = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

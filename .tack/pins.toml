@@ -1,0 +1,85 @@
+[tack]
+type         = "flake"      # default pin type
+fetch_mode   = "build"       # default fetch_mode for fetch pins
+recomposable = true
+
+
+[shorturls]
+gh = "github:{path}"
+nixpkgs-pr = "github:NixOS/nixpkgs/pull/{path}"
+
+[all_follow]
+nixpkgs = ["nixpkgs", "nixpkgs-small"]
+flake-parts = "flake-parts"
+
+[omit_inputs]
+# names = ["flake-compat", "tack:cachix"]
+
+[inputs]
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+group = "core"
+
+[inputs.nixpkgs-small]
+url = "gh:NixOS/nixpkgs/nixos-unstable-small"
+group = "core"
+patches = [
+    "nixpkgs-pr:600390"
+]
+
+[inputs.nixos-core]
+url = "gh:manic-systems/nixos-core"
+group = "core"
+
+[inputs.nur]
+url = "gh:nix-community/NUR"
+group = "core"
+
+[inputs.sops-nix]
+url = "gh:Mic92/sops-nix"
+group = "core"
+
+[inputs.umbriel]
+url = "gh:noctalia-dev/umbriel/cachix"
+exclude_follow = ["*"]
+group =  "desktop"
+
+[inputs.noctalia]
+url = "gh:noctalia-dev/noctalia/cachix"
+exclude_follow = ["*"]
+group =  "desktop"
+
+[inputs.noctalia-greeter]
+url = "gh:noctalia-dev/noctalia-greeter/cachix"
+exclude_follow = ["*"]
+group =  "desktop"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager"
+group =  "desktop"
+
+[inputs.rust-overlay]
+url = "github:oxalica/rust-overlay"
+group = "user"
+[inputs.qtengine]
+url = "gh:kossLAN/qtengine"
+group = "user"
+
+[inputs.luciole]
+url = "gh:noctalia-dev/luciole/cachix"
+exclude_follow = ["*"]
+group = "user"
+
+[inputs.firefox-nightly]
+url = "github:nix-community/flake-firefox-nightly"
+group = "user"
+
+[inputs.mocktail]
+url = "gh:komaruworld/mocktail/vr"
+submodules = true
+group = "user"
+
+[inputs.sonora]
+url = "gh:sonorahq/sonora/stable"
+group = "user"

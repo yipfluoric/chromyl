@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   pkgs,
   ...
@@ -7,6 +8,7 @@
     brave-origin.enable = true;
     firefox = {
       enable = true;
+      package = inputs.firefox-nightly.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
       nativeMessagingHosts = with pkgs; [pywalfox-native];
       languagePacks = ["en-US"];
 

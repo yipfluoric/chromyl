@@ -6,11 +6,12 @@
   nixpkgs = {
     overlays = [
       (final: prev: {
-        unstable = import inputs.nixpkgs-small {
+        small = import inputs.nixpkgs-small {
           inherit (final) config;
           inherit (final.stdenv.hostPlatform) system;
         };
       })
+      inputs.rust-overlay.overlays.default
     ];
     hostPlatform = "x86_64-linux";
     config.allowUnfree = true;
@@ -30,7 +31,10 @@
     };
   };
 
-  programs.nix-ld.enable = true;
+  programs = {
+    nix-ld.enable = true;
+    tack.enable = true;
+  };
 
   system = {
     stateVersion = "27.05";

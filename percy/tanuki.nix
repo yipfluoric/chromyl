@@ -18,7 +18,7 @@
       nicotine-plus
       qbittorrent
       #- pull from unstable-small because discord loves to break
-      (unstable.discord-canary.override {
+      (small.discord-canary.override {
         withEquicord = true;
       })
       nordpass
