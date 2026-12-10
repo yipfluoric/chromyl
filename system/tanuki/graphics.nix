@@ -12,9 +12,9 @@
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = with pkgs; [
+      extraPackages = with pkgs.unstable; [
         monado-vulkan-layers
-        low-latency-layer
+        nvidia-vaapi-driver
       ];
     };
 
@@ -45,6 +45,7 @@
       };
       open = false;
 
+      videoAcceleration = false;
       powerManagement.enable = true;
       nvidiaSettings = false;
       moduleParams = {
@@ -67,10 +68,6 @@
       #- cuda cache
       CUDA_CACHE_PATH = "$HOME/.cache/nv";
       CUDA_DISABLE_PERF_BOOST = 1;
-
-      #- fix hw acceleration
-      __EGL_VENDOR_LIBRARY_CONFIG_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d/";
-      __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = "/run/opengl-driver/share/egl/egl_external_platform.d/";
     };
 
     etc = {

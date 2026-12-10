@@ -2,7 +2,8 @@
   description = "";
   inputs = {
     #- core
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
 
     nixos-core = {
       url = "github:manic-systems/nixos-core";

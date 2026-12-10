@@ -1,9 +1,17 @@
 {
-
+  inputs,
   pkgs,
   ...
 }: {
   nixpkgs = {
+    overlays = [
+      (final: prev: {
+        unstable = import inputs.nixpkgs-small {
+          inherit (final) config;
+          inherit (final.stdenv.hostPlatform) system;
+        };
+      })
+    ];
     hostPlatform = "x86_64-linux";
     config.allowUnfree = true;
   };

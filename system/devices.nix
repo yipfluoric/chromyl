@@ -38,6 +38,8 @@
       enable = true;
     };
 
+    nftables.enable = true;
+
     networkmanager = {
       enable = true;
       wifi = {

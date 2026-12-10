@@ -3,7 +3,7 @@
 ---
 **Chromyl:** Personal flake for my system.
 - btrfs, encrypted, and with impermanence
-- fish, starship, and ghostty
+- fish, starship, and kitty
 - noctalia, and umbriel
 
 -- **Computer** --

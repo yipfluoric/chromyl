@@ -8,7 +8,7 @@
     mangojuice
 
     #- vr
-    wayvr
+    unstable.wayvr #- from cuda cache
     cage
     xwayland-satellite
     bs-manager
