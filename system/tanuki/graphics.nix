@@ -1,9 +1,13 @@
 {
+  modules,
   config,
   lib,
   pkgs,
   ...
 }: {
+  imports = [
+    modules.nvidia
+  ];
   #- enable initial nvidia driver and cuda
   nixpkgs.config.cudaSupport = true;
   services.xserver.videoDrivers = ["nvidia"];
@@ -46,6 +50,8 @@
       open = false;
 
       powerManagement.enable = true;
+      power.suspend.enable = true;
+
       nvidiaSettings = false;
       moduleParams = {
         nvidia = {
@@ -57,22 +63,29 @@
       };
     };
   };
+
+  security.pam.environment = {
+    #- shader cache
+    __GL_SHADER_DISK_CACHE = 1;
+    __GL_SHADER_DISK_CACHE_SIZE = 24 * 1024 * 1024 * 1024;
+    __GL_SHADER_DISK_CACHE_PATH = "$HOME/.cache/nv";
+
+    #- cuda cache
+    CUDA_CACHE_PATH = "$HOME/.cache/nv";
+    CUDA_DISABLE_PERF_BOOST = 1;
+
+    #- fix hw acceleration
+    __EGL_VENDOR_LIBRARY_CONFIG_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d/";
+    __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = "/run/opengl-driver/share/egl/egl_external_platform.d/";
+
+    #- wivrn variables
+    XRT_COMPOSITOR_FORCE_NVIDIA_DISPLAY = "NVIDIA";
+    XRT_COMPOSITOR_USE_PRESENT_WAIT = "1";
+    XRT_COMPOSITOR_FORCE_WAYLAND_DIRECT = "1";
+    U_PACING_COMP_TIME_FRACTION_PERCENT = "90";
+  };
+
   environment = {
-    variables = {
-      #- shader cache
-      __GL_SHADER_DISK_CACHE = 1;
-      __GL_SHADER_DISK_CACHE_SIZE = 24 * 1024 * 1024 * 1024;
-      __GL_SHADER_DISK_CACHE_PATH = "$HOME/.cache/nv";
-
-      #- cuda cache
-      CUDA_CACHE_PATH = "$HOME/.cache/nv";
-      CUDA_DISABLE_PERF_BOOST = 1;
-
-      #- fix hw acceleration
-      __EGL_VENDOR_LIBRARY_CONFIG_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d/";
-      __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = "/run/opengl-driver/share/egl/egl_external_platform.d/";
-    };
-
     etc = {
       "nvidia/nvidia-application-profiles-rc.d/50-vram-alloc-fixes.json".text = let
         apps = [
@@ -122,14 +135,6 @@
         ];
       };
     };
-  };
-
-  #- wivrn variables
-  services.wivrn.monadoEnvironment = {
-    XRT_COMPOSITOR_FORCE_NVIDIA_DISPLAY = "NVIDIA";
-    XRT_COMPOSITOR_USE_PRESENT_WAIT = "1";
-    XRT_COMPOSITOR_FORCE_WAYLAND_DIRECT = "1";
-    U_PACING_COMP_TIME_FRACTION_PERCENT = "90";
   };
 
   #- force plymouth to work

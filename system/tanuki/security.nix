@@ -1,9 +1,19 @@
 {
+  modules,
   config,
   pkgs,
   lib,
   ...
 }: {
+  imports = with modules; [
+    fish
+    bash
+    polkit
+    gnupg
+    openssh
+    sudo
+    inputs.community-modules.nixosModules.nh
+  ];
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
     age.keyFile = "/persist/var/lib/sops-nix/key.txt";
@@ -33,10 +43,12 @@
   };
 
   #- fish and git
-  environment.shells = [pkgs.fish];
+  environment = {
+    shells = [pkgs.fish];
+    packages = with pkgs; [git git-lfs];
+  };
   programs = {
     fish.enable = true;
-    command-not-found.enable = false;
     nh = {
       enable = true;
       flake = "$HOME/.config/nixos";
@@ -45,11 +57,6 @@
         dates = "daily";
         extraArgs = "--keep 5 --optimise";
       };
-    };
-
-    git = {
-      enable = true;
-      lfs.enable = true;
     };
   };
 
@@ -113,27 +120,7 @@
 
   environment.systemPackages = with pkgs; [clamav];
   security = {
-    protectKernelImage = true;
-    forcePageTableIsolation = true;
-
-    #- auditing
-    auditd.enable = true;
-    audit = {
-      enable = true;
-      rules = [
-        "-a exit,always -F arch=b64 -S execve"
-      ];
-    };
-    polkit = {
-      enable = true;
-      extraConfig = ''
-        polkit.addRule(function(action, subject) {
-          if (subject.isInGroup("wheel"))
-            return polkit.Result.YES;
-        });
-      '';
-    };
-    sudo-rs = {
+    sudo = {
       enable = true;
       execWheelOnly = true;
       extraRules = [
@@ -170,6 +157,15 @@
 
   #- ssh gauntlet
   programs = {
+    polkit = {
+      enable = true;
+      extraConfig = ''
+        polkit.addRule(function(action, subject) {
+          if (subject.isInGroup("wheel"))
+            return polkit.Result.YES;
+        });
+      '';
+    };
     ssh = {
       startAgent = true;
       enableAskPassword = true;

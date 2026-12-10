@@ -1,11 +1,18 @@
 {
+  modules,
   lib,
   pkgs,
   ...
 }: {
+  imports = [
+    modules.jellyfin
+    modules.btrfs
+  ];
+
   environment.systemPackages = with pkgs; [
     mcontrolcenter
   ];
+
   services = {
     dbus.packages = with pkgs; [
       mcontrolcenter

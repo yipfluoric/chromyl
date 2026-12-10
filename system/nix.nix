@@ -29,7 +29,6 @@
   };
 
   programs = {
-    tack.enable = true;
     nix-ld.enable = true;
   };
 

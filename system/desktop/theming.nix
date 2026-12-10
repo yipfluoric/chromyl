@@ -1,9 +1,11 @@
 {
+  modules,
   inputs,
   pkgs,
   ...
 }: {
-  imports = [inputs.qtengine.nixosModules.default];
+  imports = [inputs.qtengine.nixosModules.default
+    modules.dconf];
   environment.systemPackages = with pkgs; [
     papirus-icon-theme
     klassy
@@ -42,6 +44,7 @@
       };
     };
   };
+  security.pam.environment.QT_QPA_PLATFORMTHEME = "qtengine";
   programs = {
     qtengine = {
       enable = true;

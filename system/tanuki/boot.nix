@@ -1,9 +1,15 @@
 {
+  modules,
   config,
   pkgs,
   lib,
   ...
 }: {
+  imports = with modules; [
+        limine
+        plymouth
+
+  ];
   boot = {
     initrd = {
       availableKernelModules = [
@@ -45,32 +51,8 @@
 
     consoleLogLevel = 3;
 
-    plymouth = {
-      enable = true;
-      font = "${pkgs.maple-mono.NF-CN-unhinted}/share/fonts/truetype/MapleMono-NF-CN-Regular.ttf";
-      extraConfig = ''
-        [Daemon]
-        DeviceScale=an-integer-scaling-factor
-      '';
-    };
-
     loader = {
       timeout = 5;
-      limine = {
-        enable = true;
-        style.wallpapers = lib.mkForce [];
-        secureBoot = {
-          enable = true;
-          autoGenerateKeys = true;
-          autoEnrollKeys = {
-            enable = true;
-            extraArgs = [
-              "--microsoft"
-              "--firmware-builtin"
-            ];
-          };
-        };
-      };
       efi.canTouchEfiVariables = true;
     };
 
@@ -83,6 +65,28 @@
     };
 
     kernelPackages = lib.mkDefault pkgs.linuxPackages_cachyos;
+  };
+
+  programs = {
+    plymouth = {
+      enable = true;
+      font = "${pkgs.maple-mono.NF-CN-unhinted}/share/fonts/truetype/MapleMono-NF-CN-Regular.ttf";
+    };
+    limine = {
+      enable = true;
+      style.wallpapers = lib.mkForce [];
+      secureBoot = {
+        enable = true;
+        autoGenerateKeys = true;
+        autoEnrollKeys = {
+          enable = true;
+          extraArgs = [
+            "--microsoft"
+            "--firmware-builtin"
+          ];
+        };
+      };
+    };
   };
 
   finit.runlevel = 3;

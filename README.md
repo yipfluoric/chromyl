@@ -5,6 +5,7 @@
 - btrfs, encrypted, and with impermanence
 - fish, starship, and ghostty
 - noctalia, and umbriel
+- EXPERIMENTAL: finix edition
 
 -- **Computer** --
 MSI GT72-2QE (Pangolin)

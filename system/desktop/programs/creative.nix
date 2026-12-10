@@ -3,7 +3,7 @@
   lib,
   ...
 }: {
-  environment.variables = let
+  security.pam.environment = let
     makePluginPath = format:
       (lib.makeSearchPath format [
         "$HOME/.nix-profile/lib"

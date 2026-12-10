@@ -1,16 +1,9 @@
-{pkgs, ...}: {
+{modules, pkgs, ...}: {
+  imports = [
+    modules.fwupd
+  ];
   services = {
-    envfs.enable = true;
-
     fwupd.enable = true;
-
-    kmscon = {
-      enable = true;
-      config = {
-        libseat = false;
-        hwaccel = true;
-      };
-    };
 
     #- optimizations
     ananicy = {

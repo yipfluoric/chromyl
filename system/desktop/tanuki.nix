@@ -4,10 +4,10 @@
   inputs,
   ...
 }: {
-  imports = [
+  imports =  [
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
-    inputs.noctalia.nixosModules.default
+    inputs.community-modules.hjemModules.noctalia
     ./programs/tanuki.nix
     ./theming.nix
   ];

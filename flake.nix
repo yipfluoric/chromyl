@@ -6,6 +6,8 @@
 
     finix.url = "github:finix-community/finix";
 
+    community-modules.url = "github:finix-community/community-modules";
+
     nixos-core = {
       url = "github:manic-systems/nixos-core";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -85,7 +87,8 @@
           chaotic.nixosModules.default
           nixos-core.nixosModules.default
 
-          sops-nix.nixosModules.default
+          sops-nix.finixModules.sops
+          hjem.finixModules.default
           {
             hjem = {
               extraModules = [
