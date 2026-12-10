@@ -5,7 +5,7 @@
 }: {
   programs = {
     brave-origin.enable = true;
-    librewolf = {
+    firefox = {
       enable = true;
       nativeMessagingHosts = with pkgs; [pywalfox-native];
       languagePacks = ["en-US"];

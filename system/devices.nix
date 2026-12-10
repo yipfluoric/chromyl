@@ -46,6 +46,7 @@
       };
     };
   };
+
   systemd.network.wait-online.enable = false;
 
   #- bluetooth

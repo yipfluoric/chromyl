@@ -20,15 +20,11 @@
       };
       extraPackages = with pkgs; [mangohud];
       extraCompatPackages = with pkgs; [
-        proton-cachyos-bin_edge
-        proton-ge-bin_edge
+        proton-ge-bin
         nur.repos.forkprince.proton-ge-rtsp-bin
       ];
     };
-    gamescope = {
-      enable = true;
-      package = pkgs.gamescope_git;
-    };
+    gamescope.enable = true;
   };
 
   services.wivrn = {

@@ -9,7 +9,7 @@
   };
 
   nix = {
-    package = pkgs.nix_git;
+    package = pkgs.nixVersions.latest;
     channel.enable = false;
     settings = {
       experimental-features = [

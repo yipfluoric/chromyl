@@ -39,8 +39,7 @@
         patches = [
           ./580xx-patches/0001-Enable-atomic-kernel-modesetting-by-default.patch
           ./580xx-patches/0002-fix-hw-cursor-kde.patch
-          #- break glass incase nvidia breaks after december 20th
-          # ./580xx-patches/0003-Fix-build-on-Linux-7.4.patch
+          ./580xx-patches/0003-Fix-build-on-Linux-7.4.patch
           ./580xx-patches/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch
         ];
       };

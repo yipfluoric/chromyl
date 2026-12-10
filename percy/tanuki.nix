@@ -5,7 +5,6 @@
 }: {
   imports = [
     inputs.sonora.homeModules.default
-    inputs.chaotic.homeModules.default
     ./programs/tanuki.nix
     ./shell.nix
   ];
@@ -21,14 +20,13 @@
       vesktop
       nordpass
       kdePackages.gwenview
+      kitty
     ];
   };
 
   services.easyeffects.enable = true;
 
-  programs.sonora.enable = true;
-  chaotic.qhostty = {
-    enable = true;
-    systemd.enable = true;
+  programs = {
+    sonora.enable = true;
   };
 }

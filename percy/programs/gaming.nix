@@ -4,9 +4,8 @@
   ...
 }: {
   home.packages = with pkgs; [
-    mangohud_git
+    mangohud
     mangojuice
-    protonplus
 
     #- vr
     wayvr
@@ -15,8 +14,8 @@
     bs-manager
 
     #- launchers, mod managers, emulators
-    pcsx2_git
-    shadps4_git
+    pcsx2
+    shadps4
     shadps4-qtlauncher
     gale
     faugus-launcher

@@ -24,8 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-
     #- desktop
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
@@ -51,12 +49,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  # `tack init` populates ./.tack with your pins
   outputs = {
     self,
     nixpkgs,
     nur,
-    chaotic,
     sops-nix,
     nixos-core,
     home-manager,
@@ -69,8 +65,8 @@
         modules = [
           #- important modules
           nur.modules.nixos.default
-          chaotic.nixosModules.default
           sops-nix.nixosModules.default
+
           nixos-core.nixosModules.default
           home-manager.nixosModules.default
 

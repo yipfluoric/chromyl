@@ -2,7 +2,9 @@
   services = {
     #- storage stuff
     udisks2.enable = true;
+
     envfs.enable = true;
+
     gvfs.enable = true;
 
     fwupd.enable = true;
@@ -19,7 +21,7 @@
     ananicy = {
       enable = true;
       package = pkgs.ananicy-cpp;
-      rulesProvider = pkgs.ananicy-rules-cachyos_git;
+      rulesProvider = pkgs.ananicy-rules-cachyos;
     };
     scx-loader = {
       enable = true;
@@ -45,6 +47,7 @@
         cups-browsed
       ];
     };
+
     ipp-usb.enable = true;
   };
 }

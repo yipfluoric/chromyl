@@ -12,7 +12,7 @@
       wantedBy = ["initrd.target"];
       before = ["sysroot.mount"];
 
-      #- for a raid setup. you NEED to do all of these before we have PROBLEMS.
+      #- for a btrfs raid setup. you NEED to do all of these before we have PROBLEMS.
       #-- what kind of problems?? ONES INVOLVING DATA CORRUPTION/LOSS!!!
       requires = [
         "${utils.escapeSystemdPath "/dev/mapper/system_i"}.device"

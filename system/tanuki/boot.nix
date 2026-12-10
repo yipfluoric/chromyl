@@ -79,7 +79,11 @@
       compressor = "zstd";
       acceptThresholdPercent = 90;
     };
-    kernelPackages = lib.mkDefault pkgs.linuxPackages_cachyos;
+    #- unstable-small always compiles kernels. get kernels earlier essentially
+    kernelPackages = lib.mkDefault pkgs.unstable.linuxPackages_latest;
+  };
+  specialisation = {
+    testing.configuration = {boot.kernelPackages = pkgs.unstable.linuxPackages_testing;};
   };
   hardware.enableRedistributableFirmware = true;
   time.timeZone = "America/New_York";
