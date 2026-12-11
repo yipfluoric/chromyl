@@ -5,6 +5,6 @@
     nil
     nixd
     alejandra
-    (rust-bin.stable.latest.default.override { targets = [ "wasm32-wasip2" ]; })
+    (rust-bin.stable.latest.default.override {targets = ["wasm32-wasip2"];})
   ];
 }

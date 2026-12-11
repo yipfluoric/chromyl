@@ -12,9 +12,9 @@
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = with pkgs.small; [
-        monado-vulkan-layers
-        nvidia-vaapi-driver
+      extraPackages = with pkgs; [
+        small.monado-vulkan-layers
+        small.nvidia-vaapi-driver
       ];
     };
 

@@ -1,14 +1,15 @@
 {
-  inputs,
   config,
   pkgs,
   ...
 }: {
+  home.packages = with pkgs; [
+    nur.repos.forkprince.helium-nightly
+  ];
   programs = {
-    brave-origin.enable = true;
     firefox = {
       enable = true;
-      package = inputs.firefox-nightly.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
+      package = pkgs.small.firefox; #- pull from cuda cache
       nativeMessagingHosts = with pkgs; [pywalfox-native];
       languagePacks = ["en-US"];
 

@@ -12,6 +12,7 @@
     cage
     xwayland-satellite
     bs-manager
+    nur.repos.forkprince.venture
 
     #- launchers, mod managers, emulators
     pcsx2
@@ -19,7 +20,7 @@
     shadps4-qtlauncher
     gale
     faugus-launcher
-    nur.repos.forkprince.hyprism
+    nur.repos.forkprince.hytale
     inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 

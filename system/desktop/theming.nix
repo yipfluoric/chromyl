@@ -10,6 +10,7 @@
     adw-gtk3
     posy-cursors
   ];
+
   fonts = {
     enableDefaultPackages = true;
 
