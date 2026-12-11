@@ -1,0 +1,65 @@
+[keybinds]
+"Mod+Return" = "spawn kitty"
+"Mod+Shift+Return" = "spawn luciole"
+
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Alt+Tab" = "spawn noctalia msg window-switcher"
+"Shift+Tab" = "workspace-set-layout toggle"
+"Ctrl+Shift+Tab" = "workspace-set-layout stacking"
+"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
+"Mod+BackSpace" = "window-close"
+"Mod+Shift+R" = "spawn systemctl --user restart noctalia"
+
+"Mod+A" = "window-focus-left"
+"Mod+S" = "window-focus-down"
+"Mod+W" = "window-focus-up"
+"Mod+D" = "window-focus-right"
+
+"Mod+V" = "window-toggle-floating"
+"Mod+Shift+V" = "window-focus-switch-floating"
+"Mod+P" = "window-toggle-pinned"
+"Mod+M" = "window-toggle-maximize-to-edges"
+
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+"Mod+Ctrl+A" = "column-move-left"
+"Mod+Ctrl+S" = "window-move-down"
+"Mod+Ctrl+W" = "window-move-up"
+"Mod+Ctrl+D" = "column-move-right"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+Ctrl+F" = "window-toggle-maximize"
+
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+"Mod+Shift+B" = "window-move-to-scratchpad"
+"Mod+B" = "scratchpad-toggle"
+"Mod+Ctrl+B" = "window-restore-from-scratchpad"
+
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+
+"Mod+Q" = "window-modify-primary-extent -0.1"
+"Mod+E" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Q" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+E" = "window-modify-secondary-extent 0.1"
+"Mod+Alt+R" = "window-cycle-primary-extent"
+"Mod+Alt+Shift+R" = "window-cycle-primary-extent"
+
+"Mod+C" = "column-center"
+"Mod+Shift+C" = "window-center"
+"Mod+Ctrl+T" = "workspace-set-layout toggle"
+"Mod+MouseMiddle" = "layout-scroll-drag"
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }

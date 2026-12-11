@@ -11,6 +11,8 @@ nixpkgs-pr = "github:NixOS/nixpkgs/pull/{path}"
 [all_follow]
 nixpkgs = ["nixpkgs", "nixpkgs-small"]
 flake-parts = "flake-parts"
+hjem         = "hjem"
+rust-overlay = "rust-overlay"
 
 [omit_inputs]
 # names = ["flake-compat", "tack:cachix"]
@@ -24,9 +26,6 @@ group = "core"
 [inputs.nixpkgs-small]
 url = "gh:NixOS/nixpkgs/nixos-unstable-small"
 group = "core"
-patches = [
-    "nixpkgs-pr:600390"
-]
 
 [inputs.nixos-core]
 url = "gh:manic-systems/nixos-core"
@@ -55,13 +54,22 @@ url = "gh:noctalia-dev/noctalia-greeter/cachix"
 exclude_follow = ["*"]
 group =  "desktop"
 
-[inputs.home-manager]
-url = "gh:nix-community/home-manager"
-group =  "desktop"
+[inputs.hjem]
+url = "gh:feel-co/hjem"
+group =  "home-management"
+
+[inputs.hjem-rum]
+url = "gh:snugnug/hjem-rum"
+group =  "home-management"
+
+[inputs.hjem-impure]
+url = "gh:Rexcrazy804/hjem-impure"
+group =  "home-management"
 
 [inputs.rust-overlay]
 url = "github:oxalica/rust-overlay"
 group = "user"
+
 [inputs.qtengine]
 url = "gh:kossLAN/qtengine"
 group = "user"

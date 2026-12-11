@@ -1,0 +1,60 @@
+[include]
+files = [
+    "shaders/focus-desaturation/effect.toml",
+    "shaders/panel-glide/effect.toml",
+    "shaders/scratchpad-fade/effect.toml",
+    "shaders/squash/effect.toml",
+    "shaders/fractal-bloom/effect.toml",
+    "shaders/fractal-iris/effect.toml",
+    "shaders/accent-pulse/effect.toml",
+]
+
+[animation]
+enabled = true
+
+[animation.dim_unfocused]
+curve = "easeoutcubic"
+dim = 0.1
+duration_ms = 350
+effect = "focus-desaturation"
+enabled = true
+
+[animation.layers]
+curve = "easeoutcubic"
+duration_ms = 350
+effect = "panel-glide"
+enabled = true
+
+[animation.scratchpad]
+curve = "easeoutcubic"
+duration_ms = 280
+effect = "scratchpad-fade"
+enabled = true
+
+[animation.windows_in]
+curve = "linear"
+duration_ms = 500
+effect = "psychedelic.fractal-bloom"
+enabled = true
+
+[animation.windows_move]
+curve = "easeoutcubic"
+duration_ms = 500
+effect = "squash"
+enabled = true
+
+[animation.windows_out]
+curve = "linear"
+duration_ms = 500
+effect = "psychedelic.fractal-bloom"
+enabled = true
+
+[animation.workspaces]
+curve = "linear"
+duration_ms = 500
+effect = "psychedelic.fractal-iris"
+enabled = true
+style = "reveal"
+
+[effects]
+border = "accent-pulse"

@@ -1,0 +1,8 @@
+[general]
+autostart = [
+  "hjem-impure",
+  "mcontrolcenter",
+]
+show_cheatsheet = true
+focus_on_activate = false
+honor_restored_maximize = false

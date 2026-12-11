@@ -1,77 +1,19 @@
 {
   description = "";
-  inputs = {
-    #- core
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixpkgs-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
-
-    nixos-core = {
-      url = "github:manic-systems/nixos-core";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    #- desktop
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
-
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
-
-    #- user packages
-    luciole.url = "github:noctalia-dev/luciole/cachix";
-
-    sonora = {
-      url = "github:sonorahq/sonora/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    qtengine = {
-      url = "github:kossLAN/qtengine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    mocktail = {
-      url = "git+https://github.com/komaruworld/mocktail?submodules=1&ref=vr";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-  outputs = {
-    self,
-    nixpkgs,
-    nur,
-    sops-nix,
-    nixos-core,
-    home-manager,
-    ...
-  } @ args: let
+  outputs = {self, ...} @ args: let
     inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
   in {
     nixosConfigurations = {
-      tanuki = nixpkgs.lib.nixosSystem {
+      tanuki = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {inherit inputs;};
         modules = [
           #- important modules
-          nur.modules.nixos.default
-          sops-nix.nixosModules.default
+          inputs.nur.modules.nixos.default
+          inputs.sops-nix.nixosModules.default
 
-          nixos-core.nixosModules.default
-          home-manager.nixosModules.default
+          inputs.nixos-core.nixosModules.default
+          inputs.hjem.nixosModules.default
 
           ./system/tanuki.nix
         ];

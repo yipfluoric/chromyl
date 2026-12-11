@@ -1,11 +1,8 @@
 {pkgs, ...}: {
   services = {
-    #- storage stuff
-    udisks2.enable = true;
+    #- misc
 
     envfs.enable = true;
-
-    gvfs.enable = true;
 
     fwupd.enable = true;
 

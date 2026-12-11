@@ -31,27 +31,6 @@
     };
   };
 
-  #- fish and git
-  environment.shells = [pkgs.fish];
-  programs = {
-    fish.enable = true;
-    command-not-found.enable = false;
-    nh = {
-      enable = true;
-      flake = "$HOME/.config/nixos";
-      clean = {
-        enable = true;
-        dates = "daily";
-        extraArgs = "--keep 5 --optimise";
-      };
-    };
-
-    git = {
-      enable = true;
-      lfs.enable = true;
-    };
-  };
-
   #- hardenings
   boot = {
     kernel.sysctl = {

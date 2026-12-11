@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   imports = [
     ./desktop/tanuki.nix
     ./tanuki
@@ -10,13 +6,20 @@
     ./nix.nix
     ./optimizations.nix
     ./services.nix
+    ./shell.nix
   ];
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = {inherit inputs;};
-    users.percy = ../percy/tanuki.nix;
-    backupCommand = "${pkgs.trash-cli}/bin/trash";
+  hjem = {
+    extraModules = [
+      inputs.hjem-rum.hjemModules.default
+    ];
+
+    users.percy = {
+      enable = true;
+      directory = "/home/percy";
+      user = "percy";
+    };
+
+    clobberByDefault = true;
   };
 }

@@ -12,7 +12,7 @@
     ];
     jellyfin = {
       enable = true;
-      package = pkgs.small.jellyfin;
+      package = pkgs.jellyfin;
       openFirewall = true;
       user = "percy";
       hardwareAcceleration = {

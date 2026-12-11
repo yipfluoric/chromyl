@@ -8,7 +8,8 @@
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
     inputs.noctalia.nixosModules.default
-    ./gaming.nix
+    ./programs/tanuki.nix
+    ./configs.nix
     ./theming.nix
   ];
 
@@ -26,6 +27,26 @@
     #- undeclare the declared
     defaultPackages = lib.mkForce [];
   };
+
+  hjem.users.percy.packages = with pkgs; [
+    btop
+    mission-center
+    clapper
+    kid3
+    nicotine-plus
+    qbittorrent
+    #- pull from unstable-small because discord loves to break
+    (small.discord-canary.override {
+      withEquicord = true;
+    })
+    nordpass
+    kdePackages.gwenview
+    kitty
+    nur.repos.forkprince.helium-nightly
+    pkgs.firefox
+    inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
+    easyeffects
+  ];
 
   programs = {
     #- compositor & shell

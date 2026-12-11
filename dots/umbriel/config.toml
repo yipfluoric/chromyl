@@ -1,0 +1,16 @@
+[include]
+files = [
+    "environment/general.toml",
+    "environment/keybinds.toml",
+    "environment/layouts.toml",
+    "settings/devices.toml",
+    "settings/misc.toml",
+    "settings/rules.toml",
+    "visuals/animations.toml",
+    "visuals/appearance.toml",
+    "visuals/shaders.toml",
+]
+
+
+[include.optional]
+files = ["noctalia.toml"]

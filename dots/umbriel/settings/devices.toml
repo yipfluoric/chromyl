@@ -1,0 +1,53 @@
+[output.eDP-1]
+enabled = true
+mode = "1920x1080@60.006"
+position = [0, 0]
+scale = 1.25
+tearing = true
+workspace_axis = "vertical"
+
+[output.HDMI-A-1]
+enabled = true
+mode = "1920x1080@74.973"
+position = [1536, -460]
+scale = 1.0
+tearing = true
+workspace_axis = "vertical"
+
+[input]
+middle_click_paste = true
+window_drag_toggle = "pinned"
+
+[input.keyboard]
+layout = ""
+variant = ""
+options = ""
+repeat_rate = 25
+repeat_delay = 600
+numlock_toggle = false
+track_layout = "global"
+
+[input.touchpad]
+tap = true
+accel_profile = "adaptive"
+disable_while_typing = true
+disable_on_external_mouse = true
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.cursor]
+theme = "Posy_Cursor_Black"
+size = 48
+hardware_cursor = true
+follows_focus = true
+hide_when_typing = false
+hide_timeout_ms = 0
+
+[input.focus]
+follows_mouse = "sloppy"
+# follows_mouse_max_scroll = 0.75
+hover_raises = false
