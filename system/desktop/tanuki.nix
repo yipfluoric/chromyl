@@ -26,24 +26,33 @@
   };
 
   hjem.users.percy.packages = with pkgs; [
-    btop
-    mission-center
-    clapper
-    kid3
-    nicotine-plus
-    qbittorrent
-    #- pull from unstable-small because discord loves to break
-    (small.discord-canary.override {
-      withEquicord = true;
-    })
-    nordpass
-    kdePackages.gwenview
-    inputs.beer.packages.${pkgs.stdenv.hostPlatform.system}.default
+    #- browsers
     nur.repos.forkprince.helium-nightly
     firefox
     pywalfox-native
+
+    #- utilities
+    inputs.beer.packages.${pkgs.stdenv.hostPlatform.system}.default
+    nordpass
+    btop
+    mission-center
+    kid3
+    nicotine-plus
+    qbittorrent
+
+    #- media
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
+    clapper
+    (small.discord-canary.override {
+      withEquicord = true;
+    })
     easyeffects
+
+    #- editors
+    zed-editor-fhs
+    nil
+    nixd
+    alejandra
   ];
 
   programs = {

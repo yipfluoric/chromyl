@@ -46,6 +46,7 @@
       shadps4-qtlauncher
       gale
       faugus-launcher
+      prismlauncher
       nur.repos.forkprince.hytale
       inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];

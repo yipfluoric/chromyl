@@ -4,8 +4,8 @@
 
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Alt+Tab" = "spawn noctalia msg window-switcher"
-"Shift+Tab" = "workspace-set-layout toggle"
-"Ctrl+Shift+Tab" = "workspace-set-layout stacking"
+"Mod+Shift+Tab" = "workspace-set-layout toggle"
+"Mod+Ctrl+Tab" = "workspace-set-layout stacking"
 "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 "Mod+BackSpace" = "window-close"
 "Mod+Shift+R" = "spawn systemctl --user restart noctalia & hjem-impure"

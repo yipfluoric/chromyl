@@ -19,6 +19,9 @@
         "umbriel".source = dots + "/umbriel";
         "kitty".source = dots + "/kitty";
         "noctalia".source = dots + "/noctalia";
+        "gtk-4.0/gtk.css".source = dots + "/gtk/gtk.css";
+        "gtk-3.0/gtk.css".source = dots + "/gtk/gtk.css";
+        "beer".source = dots + "/beer";
       };
     };
   };

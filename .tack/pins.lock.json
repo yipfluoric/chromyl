@@ -70,9 +70,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
-    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
-    "lastModified": 1796444701,
+    "rev": "af636334b10427b8829ee450901990faafc07b11",
+    "narHash": "sha256-VMCszva2Pq9gFK3cN27JQgV48V65sFFI6YDMLlG0Cf0=",
+    "lastModified": 1797049464,
     "public": true
   },
   "nixpkgs": {
@@ -112,9 +112,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "fbcca6952158f9ac04ece864bf59cd3184eb718b",
-    "narHash": "sha256-HY+DJRPz2aN8e2yG0w8Xw7W1uUErNaMxSXG3mmxDubw=",
-    "lastModified": 1797045249,
+    "rev": "6447b3da6cc19c0f6e0f8d36810e6dcb7e17d963",
+    "narHash": "sha256-Sj63kxHvrHBWHNPH4cWXnJh9m8AKPRy7MSGyrZ90kPM=",
+    "lastModified": 1797052293,
     "public": true
   },
   "qtengine": {
