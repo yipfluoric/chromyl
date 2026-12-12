@@ -32,6 +32,10 @@ group = "core"
 url = "gh:manic-systems/nixos-core"
 group = "core"
 
+[inputs.nix-cachyos-kernel]
+url = "github:xddxdd/nix-cachyos-kernel/release"
+group = "core"
+
 [inputs.nur]
 url = "gh:nix-community/NUR"
 group = "core"

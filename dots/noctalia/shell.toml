@@ -116,7 +116,7 @@ screen_filter_regex = ""
 
 [shell.screen_corners]
 enabled = true
-size = 32
+size = 48
 
 [shell.screenshot]
 annotate = false

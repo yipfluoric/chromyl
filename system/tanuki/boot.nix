@@ -100,11 +100,9 @@
       acceptThresholdPercent = 90;
     };
     #- unstable-small always compiles kernels. get kernels earlier essentially
-    kernelPackages = lib.mkDefault pkgs.small.linuxPackages_latest;
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
   };
-  specialisation = {
-    testing.configuration = {boot.kernelPackages = pkgs.small.linuxPackages_testing;};
-  };
+
   hardware.enableRedistributableFirmware = true;
   time.timeZone = "America/New_York";
 }

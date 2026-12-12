@@ -1,42 +1,45 @@
 [main]
-font               = "monospace"
-font-size          = 16
-ligatures          = true
-render-style       = "foot"
-term               = "beer"
+font = "monospace"
+font-size = 16
+ligatures = true
+render-style = "foot"
+term = "beer"
 
 [cursor]
 blink = true
 style = "beam"
 
+[colors]
+alpha = 1.0
+alpha-blending = "linear-corrected"
+
 [tabs]
-enabled          = true     # off hides the bar and the default tab bindings
-hide-when-single = false      # keep it hidden until a window holds two tabs
-style            = "pill"    # square | rounded | pill | underline
-layout           = "fill"    # fill (share the bar) | floating (fixed tab-width)
-height           = 26        # tab height (the strip adds margin each side)
-margin           = 10         # gap from the bar's edges to the tabs, both axes
-corner-radius    = 20        # rounding for style = "rounded"
-inherit-cwd      = true      # new tabs open in the active tab's directory (OSC 7)
-default-title    = "beer"    # label for a tab whose terminal set no title
+enabled = true
+position = "bottom"
+hide-when-single = false
+style = "pill"
+layout = "fill"
+height = 26
+margin = 5
+corner-radius = 20
+inherit-cwd = true
 
 [scrollback]
-lines = 100000 # history retained on the main screen
-indicator = true # show position while scrolled back
+lines = 100000
+indicator = true
 
 [shell-integration]
 enabled = true
-launch = [ "xdg-open" ] # the URL is appended as the last argument
-
+launch = ["xdg-open"]
 
 [security]
-osc52 = "copy" # disabled, copy, query, or enabled
+osc52 = "copy"
 
 
 [key-bindings]
-"Ctrl+Shift+C"   = "copy"
-"Ctrl+Shift+V"   = "paste"
-"Ctrl+Tab"       = "new-tab"
+"Ctrl+Shift+C" = "copy"
+"Ctrl+Shift+V" = "paste"
+"Ctrl+Tab" = "new-tab"
 "Ctrl+Shift+Tab" = "close-tab"
 
 [mouse-bindings]

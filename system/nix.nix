@@ -12,6 +12,7 @@
         };
       })
       inputs.rust-overlay.overlays.default
+      inputs.nix-cachyos-kernel.overlays.pinned
     ];
     hostPlatform = "x86_64-linux";
     config.allowUnfree = true;

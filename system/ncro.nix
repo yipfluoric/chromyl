@@ -40,6 +40,10 @@
           url = "https://noctalia.cachix.org";
           public_key = "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=";
         }
+        {
+          url = "https://cache.lantian.pub/lantian";
+          public_key = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
+        }
       ];
     };
   };

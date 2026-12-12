@@ -56,14 +56,6 @@
           error_symbol = "[󱢢](bold fg:red)";
           success_symbol = "[󱢢](bold fg:green)";
         };
-        cmd_duration = {
-          disabled = false;
-          format = "in $duration ";
-          min_time = 0;
-          show_milliseconds = false;
-          show_notifications = false;
-          style = "bg:lavender";
-        };
         directory = {
           format = "[ $path ]($style)";
           style = "bg:peach fg:crust";
@@ -74,9 +66,7 @@
           "[󱢩](fg:blue)"
           "$username"
           "$hostname"
-          "[ 󱢩 ](fg:green)"
-          "$cmd_duration"
-          "[󱢩](fg:red)"
+          "[ 󱢩](fg:red)"
           "$directory"
           "$line_break"
           "$character"

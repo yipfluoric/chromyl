@@ -15,6 +15,12 @@
     };
 
     #- optimizations
+    ananicy = {
+      enable = true;
+      package = pkgs.ananicy-cpp;
+      rulesProvider = pkgs.ananicy-rules-cachyos;
+    };
+
     scx-loader = {
       enable = true;
       config.default_sched = "scx_cake";
