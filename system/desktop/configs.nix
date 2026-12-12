@@ -18,6 +18,7 @@
         # it is a requirement to use `dots` for the relinking feature
         "umbriel".source = dots + "/umbriel";
         "kitty".source = dots + "/kitty";
+        "noctalia".source = dots + "/noctalia";
       };
     };
   };

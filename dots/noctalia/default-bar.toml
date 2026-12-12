@@ -1,0 +1,95 @@
+[bar]
+order = ["default"]
+
+[bar.default]
+auto_hide = false
+auto_hide_delay_ms = 0
+auto_hide_reserve_space = false
+background_opacity = 0.75
+border = "primary"
+border_width = 1.0
+capsule = true
+capsule_border = "outline_variant"
+capsule_border_width = 1.0
+capsule_fill = "surface_container"
+capsule_opacity = 0.8
+capsule_padding = 6.0
+capsule_radius = 16
+capsule_thickness = 0.76
+center = ["taskbar"]
+compositor_blur = true
+concave_edge_corners = true
+contact_shadow = false
+enabled = true
+end = ["tray", "group:g4", "group:g2"]
+font_scale = 0.97999998554587364
+font_weight = 500
+hover_highlight = true
+layer = "top"
+margin_edge = 10
+margin_ends = "10%"
+margin_opposite_edge = 0
+padding = 5
+panel_overlap = 1
+position = "bottom"
+radius = 20
+reserve_space = true
+scale = 1.0
+shadow = true
+show_on_workspace_switch = true
+show_tooltip = true
+smart_auto_hide = false
+start = ["group:g1", "group:g3", "media"]
+thickness = 38
+widget_spacing = 4
+
+[bar.default.dead_zone]
+click_through = false
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "end"
+border = "outline_variant"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = ["launcher", "wallpaper", "w-engine-widget", "theme_mode"]
+opacity = 0.75
+padding = 6.0
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "start"
+border = "outline_variant"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g2"
+members = ["control-center", "clipboard", "notifications", "process-manager"]
+opacity = 0.65
+padding = 6.0
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "end"
+border = "outline_variant"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g3"
+members = ["sysmon", "privacy"]
+opacity = 0.75
+padding = 6.0
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "start"
+border = "outline_variant"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g4"
+members = ["clock", "volume"]
+opacity = 0.75
+padding = 6.0

@@ -6,7 +6,7 @@
   imports = [inputs.qtengine.nixosModules.default];
   environment.systemPackages = with pkgs; [
     papirus-icon-theme
-    klassy
+    darkly
     adw-gtk3
     posy-cursors
   ];
@@ -51,7 +51,7 @@
         theme = {
           colorScheme = "$XDG_DATA_HOME/color-schemes/noctalia.colors";
           iconTheme = "Papirus";
-          style = "klassy";
+          style = "darkly";
 
           font = {
             family = "Maple Mono NF CN";

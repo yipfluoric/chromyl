@@ -43,7 +43,8 @@
     kdePackages.gwenview
     kitty
     nur.repos.forkprince.helium-nightly
-    pkgs.firefox
+    firefox
+    pywalfox-native
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
     easyeffects
   ];

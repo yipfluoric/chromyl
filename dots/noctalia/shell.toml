@@ -1,0 +1,217 @@
+[shell]
+app_icon_source = "desktop"
+avatar_path = ""
+button_borders = true
+card_borders = true
+circular_avatar = true
+clipboard_auto_paste = "auto"
+clipboard_confirm_clear_history = true
+clipboard_enabled = true
+clipboard_history_max_entries = 100
+clipboard_image_action_command = ""
+clipboard_keep_from_closed_apps = true
+corner_radius_scale = 2
+date_format = "%A, %x"
+disable_mipmaps = false
+external_ip_enabled = false
+font_family = "Maple Mono NF CN"
+input_borders = true
+launch_apps_as_systemd_services = true
+launch_apps_custom_command = ""
+niri_overview_close_on_launch_enabled = false
+niri_overview_type_to_launch_enabled = false
+offline_mode = false
+password_style = "random"
+polkit_agent = true
+polkit_colorize_icons = true
+popup_borders = true
+popup_shadows = true
+readline_shortcuts = false
+screen_time_colorize_icons = false
+screen_time_enabled = false
+settings_expand_all_groups = false
+settings_show_advanced = true
+settings_window_translucent = true
+setup_wizard_enabled = true
+shared_gl_context = true
+show_close_buttons = true
+show_location = true
+telemetry_enabled = false
+time_format = "{:%H:%M}"
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+[shell.animation]
+enabled = true
+speed = 1.0
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.keyboard_layout]
+
+[shell.launcher]
+app_grid = false
+auto_paste = "auto"
+categories = true
+category_icons_only = false
+colorize_icons = false
+compact = false
+default_view = "recent"
+fetch_exchange_rates = true
+ignore_mouse = false
+layout = "full"
+pinned = []
+provider_prefix = "/"
+search_position = "bottom"
+show_app_actions = false
+show_app_origin_indicator = true
+show_icons = true
+show_navigation_labels = true
+show_session_button = true
+show_settings_button = true
+sort_by_usage = true
+track_usage = true
+width = 760
+
+[shell.launcher.panels]
+ignored = ["polkit", "setup-wizard", "test", "launcher"]
+
+[shell.mpris]
+blacklist = []
+
+[shell.panel]
+border_color = "outline_variant"
+border_width = 1.0
+borders = true
+clipboard_placement = "floating"
+clipboard_position = "center"
+control_center_placement = "floating"
+control_center_position = "auto"
+floating_layer = "overlay"
+floating_offset = 8
+launcher_placement = "floating"
+launcher_position = "center"
+list_item_background = false
+open_near_click_clipboard = false
+open_near_click_control_center = false
+open_near_click_launcher = false
+open_near_click_session = false
+open_near_click_wallpaper = false
+polkit_placement = "floating"
+polkit_position = "center"
+session_placement = "floating"
+session_position = "auto"
+shadow = true
+transparency_mode = "glass"
+wallpaper_placement = "floating"
+wallpaper_position = "auto"
+wallpaper_show_names = true
+
+[shell.privacy]
+cam_filter_regex = ""
+mic_filter_regex = ""
+screen_filter_regex = ""
+
+[shell.screen_corners]
+enabled = true
+size = 32
+
+[shell.screenshot]
+annotate = false
+append_mode_suffix = true
+confirm_region = false
+copy_to_clipboard = true
+directory = ""
+filename_pattern = ""
+format = "png"
+freeze_screen = true
+pipe_command = ""
+pipe_to_command = false
+quality = 90
+region_border_width = 2.0
+region_dim_opacity = 0.64999997615814209
+region_modifier = "none"
+remember_last_region = false
+save_to_file = true
+show_cursor = false
+show_region_dimensions = true
+show_region_hint = true
+skip_annotate_on_copy_save = false
+
+[shell.session]
+grid = false
+grid_columns = 3
+show_shortcuts = true
+
+[shell.session.power]
+
+[[shell.session.actions]]
+action = "lock"
+command = ""
+countdown_seconds = 0.0
+enabled = true
+glyph = ""
+label = ""
+lockscreen_shortcut = ""
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+command = ""
+countdown_seconds = 0.0
+enabled = true
+glyph = ""
+label = ""
+lockscreen_shortcut = ""
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+command = ""
+countdown_seconds = 0.0
+enabled = true
+glyph = ""
+label = ""
+lockscreen_shortcut = ""
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+command = ""
+countdown_seconds = 0.0
+enabled = true
+glyph = ""
+label = ""
+lockscreen_shortcut = ""
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+command = ""
+countdown_seconds = 0.0
+enabled = true
+glyph = ""
+label = ""
+lockscreen_shortcut = ""
+shortcut = "5"
+variant = "destructive"
+
+[shell.shadow]
+alpha = 0.55
+direction = "down"
+
+[shell.window_switcher]
+colorize_icons = false
+current_workspace_only = false
+mru = false
+show_all_outputs = true
+show_app_icon = true
+show_caption = true
+show_count = true
+style = "carousel"

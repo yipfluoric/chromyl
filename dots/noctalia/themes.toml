@@ -1,0 +1,33 @@
+[theme]
+builtin = "Noctalia"
+mode = "dark"
+pure_black_dark = false
+shell_mode = "follow"
+source = "wallpaper"
+sync_color_scheme = true
+terminal_colors = "palette"
+wallpaper_scheme = "soft"
+
+[theme.templates]
+builtin_ids = [
+    "gtk3",
+    "gtk4",
+    "kcolorscheme",
+    "kitty",
+    "luciole",
+    "umbriel"
+]
+community_ids = [
+    "sonora",
+    "pywalfox",
+    "ungoogled-chromium",
+    "zen-browser",
+    "discord",
+    "blender",
+    "micro",
+    "zed",
+    "wayvr",
+    "papirus-icons"
+]
+enable_builtin_templates = true
+enable_community_templates = true
