@@ -18,10 +18,6 @@
       ];
     };
 
-    #- alot of these are taken from another flake with some extras or removals
-    #-- https://gitlab.com/fazzi/nixohess/-/blob/main/modules/hardware/nvidia.nix
-    #--- highly recommend looking at this at least for the vram fix. memory leaks <<< no memory leaks
-
     nvidia = {
       #- patch driver with niceities/necessities from aur/cachyos
       #-- one could fetchpatch these, but shas are a pita, localize them

@@ -2,88 +2,14 @@
   lib,
   pkgs,
   ...
-}: let
-  pciLatencyScript = pkgs.writeShellScript "pci-latency" ''
-      if [ "$(id -u)" -ne 0 ]; then
-        echo "Error: This script must be run with root privileges." >&2
-        exit 1
-      fi
-
-    ${pkgs.pciutils}/bin/setpci -v -s '*:*' latency_timer=20
-    ${pkgs.pciutils}/bin/setpci -v -s '0:0' latency_timer=0
-    ${pkgs.pciutils}/bin/setpci -v -d "*:*:04xx" latency_timer=80
-  '';
-
-  audioPmCtl = pkgs.writeShellApplication {
-    name = "audio-pm-ctl";
-    runtimeInputs = [
-      pkgs.coreutils
-      pkgs.gnugrep
-    ];
-    inheritPath = false;
-    bashOptions = [];
-    text = ''
-      declare -r PARAM=/sys/module/snd_hda_intel/parameters/power_save
-      declare -r STATE=/run/udev/snd-hda-intel-powersave
-
-      save() {
-          local cur
-          cur="$(cat "$PARAM")"
-          [[ "$cur" != 0 ]] && echo "$cur" > "$STATE"
-          return 0
-      }
-
-      is_on_ac() {
-          local d online
-          while IFS= read -r d; do
-              online="$(cat "''${d/type/online}" 2>/dev/null)"
-              [[ "$online" == 1 ]] || return 1
-          done < <(grep -l "Mains" /sys/class/power_supply/*/type 2>/dev/null)
-          return 0
-      }
-
-      do_init() {
-          is_on_ac || return 0
-          save
-          echo 0 > "$PARAM"
-      }
-
-      do_battery() {
-          local v
-          v="$(cat "$STATE" 2>/dev/null)"
-          [[ -n "$v" ]] || v=10
-          echo "$v" > "$PARAM"
-      }
-
-      do_ac() {
-          save
-          echo 0 > "$PARAM"
-      }
-
-      usage() {
-          echo "Usage: $0 {init|battery|ac}" >&2
-          exit 1
-      }
-
-      main() {
-          case "$1" in
-              init)    do_init ;;
-              battery) do_battery ;;
-              ac)      do_ac ;;
-              *)       usage ;;
-          esac
-      }
-
-      main "$@"
-    '';
-  };
-in {
+}: {
   boot = {
     blacklistedKernelModules = [
       "iTCO_wdt"
       "sp5100_tco"
       "wdat_wdt"
     ];
+    extraModprobeConfig = "options snd_hda_intel power_save=0";
     kernel.sysctl = {
       "vm.swappiness" = 10;
       "vm.vfs_cache_pressure" = 50;
@@ -151,16 +77,6 @@ in {
           ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", \
           TEST=="power/control", ATTR{power/control}="on"
 
-      #- snd-hda-intel management
-      ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card*", DRIVERS=="snd_hda_intel", TEST!="/run/udev/snd-hda-intel-powersave", \
-          RUN+="${lib.getExe audioPmCtl} init"
-
-      ACTION=="add|change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains", ENV{POWER_SUPPLY_ONLINE}=="0", TEST=="/sys/module/snd_hda_intel", \
-          RUN+="${lib.getExe audioPmCtl} battery"
-
-      ACTION=="add|change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains", ENV{POWER_SUPPLY_ONLINE}=="1", TEST=="/sys/module/snd_hda_intel", \
-          RUN+="${lib.getExe audioPmCtl} ac"
-
       #- audio latency
       DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
       KERNEL=="rtc0", GROUP="audio"
@@ -168,15 +84,6 @@ in {
     '';
   };
   systemd = {
-    services.pci-latency = {
-      description = "Adjust latency timers for PCI peripherals";
-      wantedBy = ["multi-user.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${pciLatencyScript}";
-      };
-    };
-
     slices.system = {
       overrideStrategy = "asDropin";
       sliceConfig.ManagedOOMSwap = "kill";
@@ -185,21 +92,6 @@ in {
     user.slices.session = {
       overrideStrategy = "asDropin";
       sliceConfig.ManagedOOMPreference = "omit";
-    };
-
-    settings.Manager = lib.mapAttrs (_: lib.mkOverride 500) {
-      DefaultTimeoutStopSec = "10s";
-      DefaultLimitNOFILE = "2048:2097152";
-    };
-
-    user.settings.Manager = lib.mapAttrs (_: lib.mkOverride 500) {
-      DefaultTimeoutStopSec = "10s";
-      DefaultLimitNOFILE = "1024:1048576";
-    };
-
-    services."user@" = {
-      overrideStrategy = "asDropin";
-      serviceConfig.Delegate = "cpu cpuset io memory pids";
     };
   };
   security.pam.loginLimits = [

@@ -14,8 +14,6 @@ flake-parts = "flake-parts"
 hjem         = "hjem"
 rust-overlay = "rust-overlay"
 
-[omit_inputs]
-# names = ["flake-compat", "tack:cachix"]
 
 [inputs]
 
