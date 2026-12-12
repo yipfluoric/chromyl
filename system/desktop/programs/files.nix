@@ -1,9 +1,5 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
-  environment.systemPackages = [ pkgs.luciole];
+{pkgs, ...}: {
+  environment.systemPackages = [pkgs.luciole];
 
   services = {
     gvfs.enable = true;

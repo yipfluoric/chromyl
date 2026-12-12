@@ -1,5 +1,5 @@
 [keybinds]
-"Mod+Return" = "spawn kitty"
+"Mod+Return" = "spawn beer"
 "Mod+Shift+Return" = "spawn luciole"
 
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"

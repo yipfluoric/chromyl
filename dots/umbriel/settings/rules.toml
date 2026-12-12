@@ -12,7 +12,7 @@ default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 
 [[window_rule]]
-match.app_id = "^kitty$"
+match.app_id = "^dev.notashelf.beer$"
 default_floating = true
 default_floating_size_px = { width = 1060, height = 350 }
 

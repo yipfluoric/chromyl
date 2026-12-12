@@ -1,7 +1,7 @@
 {
-  lib,
-  pkgs,
   inputs,
+  pkgs,
+  lib,
   ...
 }: {
   imports = [

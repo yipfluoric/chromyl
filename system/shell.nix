@@ -3,10 +3,23 @@
   pkgs,
   ...
 }: {
-  #- fish and git
-  environment.shells = [pkgs.fish];
+  #- zsh and git
+  environment.shells = [pkgs.zsh];
+  users.defaultUserShell = pkgs.zsh;
   programs = {
-    fish.enable = true;
+    zsh = {
+      enable = true;
+      enableCompletion = true;
+
+      autosuggestions.enable = true;
+      syntaxHighlighting.enable = true;
+
+      histSize = 10000;
+      histFile = "$HOME/.zsh_history";
+      setOptions = [
+        "HIST_IGNORE_ALL_DUPS"
+      ];
+    };
     command-not-found.enable = false;
     nh = {
       enable = true;
@@ -25,23 +38,17 @@
   };
 
   hjem.users.percy.rum.programs = {
-    fish = {
+    zsh = {
       enable = true;
-      config = ''
-        set fish_greeting
+      initConfig = ''
         microfetch
       '';
-      aliases = {
-        vi = "micro";
-        vim = "micro";
-        nano = "micro";
-      };
     };
 
     #- card themed starship
     starship = {
       enable = true;
-      integrations.fish.enable = true;
+      integrations.zsh.enable = true;
       settings = {
         add_newline = false;
         character = {

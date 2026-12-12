@@ -1,4 +1,8 @@
-{lib, config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   services.ncro = {
     enable = true;
     settings = {
@@ -39,5 +43,5 @@
       ];
     };
   };
-  nix.settings.substituters = lib.mkForce [ "http://localhost:${toString config.services.ncro.port}" ];
+  nix.settings.substituters = lib.mkForce ["http://localhost:${toString config.services.ncro.port}"];
 }

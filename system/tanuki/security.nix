@@ -26,7 +26,6 @@
         "tailscale"
         "nordvpn"
       ];
-      shell = pkgs.fish;
       hashedPasswordFile = config.sops.secrets.percypasswd.path;
     };
   };
