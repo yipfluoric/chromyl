@@ -31,3 +31,7 @@ community_ids = [
 ]
 enable_builtin_templates = true
 enable_community_templates = true
+
+[theme.templates.user.beer]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/beer.toml"
+output_path = "$XDG_CONFIG_HOME/beer/beer.d/noctalia.toml"
