@@ -5,6 +5,10 @@
   ...
 }: {
   boot = {
+    tmp = {
+      useTmpfs = true;
+      tmpfsSize = "50%";
+    };
     initrd = {
       availableKernelModules = [
         "xhci_pci"
@@ -56,7 +60,23 @@
       timeout = 5;
       limine = {
         enable = true;
-        style.wallpapers = lib.mkForce [];
+        style = {
+          wallpapers = lib.mkForce [];
+          interface = {
+            resolution = "max";
+            helpHidden = true;
+            branding = "Limine Bootloader";
+          };
+          graphicalTerminal = {
+            font.scale = "2x2";
+            # don't have any margin around the background colour
+            margin = -1;
+            marginGradient = -1;
+            # darken the wallpapers
+            background = "33080808";
+            foreground = "B9C1D6";
+          };
+        };
         secureBoot = {
           enable = true;
           autoGenerateKeys = true;

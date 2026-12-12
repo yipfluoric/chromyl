@@ -3,9 +3,7 @@
   pkgs,
   ...
 }: {
-  imports = [inputs.luciole.nixosModules.default];
-
-  programs.luciole.enable = true;
+  environment.systemPackages = [ pkgs.luciole];
 
   services = {
     gvfs.enable = true;

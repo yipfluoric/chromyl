@@ -104,6 +104,7 @@
     };
     polkit = {
       enable = true;
+      settings.Polkitd.ExpirationSeconds = 600;
       extraConfig = ''
         polkit.addRule(function(action, subject) {
           if (subject.isInGroup("wheel"))
@@ -111,41 +112,22 @@
         });
       '';
     };
-    sudo-rs = {
+
+    sudo.enable = false;
+
+    run0 = {
       enable = true;
-      execWheelOnly = true;
-      extraRules = [
-        {
-          commands = [
-            {
-              command = "${pkgs.systemd}/bin/systemctl suspend";
-              options = ["NOPASSWD"];
-            }
-            {
-              command = "${pkgs.systemd}/bin/reboot";
-              options = ["NOPASSWD"];
-            }
-            {
-              command = "${pkgs.systemd}/bin/poweroff";
-              options = ["NOPASSWD"];
-            }
-          ];
-          groups = ["wheel"];
-        }
-      ];
-      extraConfig = with pkgs; ''
-        Defaults:picloud secure_path="${
-          lib.makeBinPath [
-            systemd
-          ]
-        }:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
-      '';
+      sudo-shim.enable = true;
+      persistentAuth = {
+        enable = true;
+        enableRemote = true;
+      };
     };
     rtkit.enable = true;
 
     pam.services.percy.oo7.enable = true;
   };
-
+  environment.sessionVariables.SYSTEMD_TINT_BACKGROUND = 0;
   #- ssh gauntlet
   programs = {
     ssh = {

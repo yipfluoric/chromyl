@@ -8,7 +8,7 @@
 "Ctrl+Shift+Tab" = "workspace-set-layout stacking"
 "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 "Mod+BackSpace" = "window-close"
-"Mod+Shift+R" = "spawn systemctl --user restart noctalia"
+"Mod+Shift+R" = "spawn systemctl --user restart noctalia & hjem-impure"
 
 "Mod+A" = "window-focus-left"
 "Mod+S" = "window-focus-down"

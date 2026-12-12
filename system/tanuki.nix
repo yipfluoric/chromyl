@@ -3,6 +3,7 @@
     ./desktop/tanuki.nix
     ./tanuki
     ./devices.nix
+    ./ncro.nix
     ./nix.nix
     ./optimizations.nix
     ./services.nix

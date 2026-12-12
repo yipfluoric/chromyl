@@ -19,6 +19,9 @@ rust-overlay = "rust-overlay"
 
 [inputs.nixpkgs]
 url = "gh:NixOS/nixpkgs/nixos-unstable"
+patches = [
+    "nixpkgs-pr:533027"
+]
 group = "core"
 
 [inputs.nixpkgs-small]
@@ -36,21 +39,6 @@ group = "core"
 [inputs.sops-nix]
 url = "gh:Mic92/sops-nix"
 group = "core"
-
-[inputs.umbriel]
-url = "gh:noctalia-dev/umbriel/cachix"
-exclude_follow = ["*"]
-group =  "desktop"
-
-[inputs.noctalia]
-url = "gh:noctalia-dev/noctalia/cachix"
-exclude_follow = ["*"]
-group =  "desktop"
-
-[inputs.noctalia-greeter]
-url = "gh:noctalia-dev/noctalia-greeter/cachix"
-exclude_follow = ["*"]
-group =  "desktop"
 
 [inputs.hjem]
 url = "gh:feel-co/hjem"
@@ -72,14 +60,13 @@ group = "user"
 url = "gh:kossLAN/qtengine"
 group = "user"
 
-[inputs.luciole]
-url = "gh:noctalia-dev/luciole/cachix"
-exclude_follow = ["*"]
-group = "user"
-
 [inputs.mocktail]
 url = "gh:komaruworld/mocktail/vr"
 submodules = true
+group = "user"
+
+[inputs.beer]
+url = "git+https://git.notashelf.dev/notashelf/beer.git"
 group = "user"
 
 [inputs.sonora]

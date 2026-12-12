@@ -5,9 +5,6 @@
   ...
 }: {
   imports = [
-    inputs.umbriel.nixosModules.default
-    inputs.noctalia-greeter.nixosModules.default
-    inputs.noctalia.nixosModules.default
     ./programs/tanuki.nix
     ./configs.nix
     ./theming.nix
@@ -41,7 +38,7 @@
     })
     nordpass
     kdePackages.gwenview
-    kitty
+    inputs.beer.packages.${pkgs.stdenv.hostPlatform.system}.default
     nur.repos.forkprince.helium-nightly
     firefox
     pywalfox-native
@@ -69,7 +66,7 @@
   services = {
     displayManager.noctalia-greeter = {
       enable = true;
-      passwordless-sync-users = ["percy"];
+      passwordlessSyncUsers = ["percy"];
       settings = {
         appearance = {
           scheme = "Synced";

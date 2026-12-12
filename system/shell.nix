@@ -1,4 +1,8 @@
-{lib, pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   #- fish and git
   environment.shells = [pkgs.fish];
   programs = {
